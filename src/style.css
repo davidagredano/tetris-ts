@@ -5,9 +5,5 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color: #111;
-}
-
-canvas {
-    border-radius: 0.25rem;
+    background-color: #171717;
 }
