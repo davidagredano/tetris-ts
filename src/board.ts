@@ -1,3 +1,5 @@
+import type { ActivePiece } from "./pieces";
+
 export const COLS = 10;
 export const ROWS = 20;
 export const CELL_SIZE = 32;
@@ -21,5 +23,15 @@ export class Board {
 
   setCell(row: number, col: number, value: number): void {
     this.grid[row][col] = value;
+  }
+
+  lockPiece(piece: ActivePiece): void {
+    piece.shape.forEach((rowArr, r) => {
+      rowArr.forEach((cell, c) => {
+        if (cell !== 0) {
+          this.grid[piece.row + r][piece.col + c] = piece.colorId;
+        }
+      });
+    });
   }
 }
