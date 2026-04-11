@@ -22,7 +22,7 @@ export class Renderer {
   }
 
   clear(): void {
-    this.ctx.fillStyle = "#000";
+    this.ctx.fillStyle = "#111";
     this.ctx.fillRect(0, 0, COLS * CELL_SIZE, ROWS * CELL_SIZE);
   }
 
@@ -45,17 +45,48 @@ export class Renderer {
   }
 
   private drawCell(row: number, col: number, value: number): void {
+    if (value === 0) return; // Skip empty cells
+
     const x = col * CELL_SIZE;
     const y = row * CELL_SIZE;
     const color = COLORS[value] || "#111";
+    const bevel_size = CELL_SIZE * 0.1; // Bevel thickness (15% of the cell)
 
     // Cell background
     this.ctx.fillStyle = color;
     this.ctx.fillRect(x, y, CELL_SIZE, CELL_SIZE);
 
-    // Cell border
-    this.ctx.strokeStyle = "#171717";
-    this.ctx.lineWidth = 1;
-    this.ctx.strokeRect(x + 0.5, y + 0.5, CELL_SIZE - 1, CELL_SIZE - 1);
+    // Top side (Strong light)
+    this.ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
+    this.ctx.beginPath();
+    this.ctx.moveTo(x, y);
+    this.ctx.lineTo(x + CELL_SIZE, y);
+    this.ctx.lineTo(x + CELL_SIZE - bevel_size, y + bevel_size);
+    this.ctx.lineTo(x + bevel_size, y + bevel_size);
+    this.ctx.fill();
+
+    // Left side (Medium light)
+    this.ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+    this.ctx.beginPath();
+    this.ctx.moveTo(x, y);
+    this.ctx.lineTo(x, y + CELL_SIZE);
+    this.ctx.lineTo(x + bevel_size, y + CELL_SIZE - bevel_size);
+    this.ctx.lineTo(x + bevel_size, y + bevel_size);
+    this.ctx.fill();
+
+    // Bottom and right sides (Shadows)
+    this.ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
+    this.ctx.beginPath();
+    // Right side
+    this.ctx.moveTo(x + CELL_SIZE, y);
+    this.ctx.lineTo(x + CELL_SIZE, y + CELL_SIZE);
+    this.ctx.lineTo(x + CELL_SIZE - bevel_size, y + CELL_SIZE - bevel_size);
+    this.ctx.lineTo(x + CELL_SIZE - bevel_size, y + bevel_size);
+    // Bottom side
+    this.ctx.moveTo(x, y + CELL_SIZE);
+    this.ctx.lineTo(x + CELL_SIZE, y + CELL_SIZE);
+    this.ctx.lineTo(x + CELL_SIZE - bevel_size, y + CELL_SIZE - bevel_size);
+    this.ctx.lineTo(x + bevel_size, y + CELL_SIZE - bevel_size);
+    this.ctx.fill();
   }
 }
