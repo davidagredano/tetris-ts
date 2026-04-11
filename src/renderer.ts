@@ -55,7 +55,7 @@ export class Renderer {
 
     // Cell border
     this.ctx.strokeStyle = "#171717";
-    this.ctx.lineWidth = 0.5;
-    this.ctx.strokeRect(x + 0.25, y + 0.25, CELL_SIZE - 0.5, CELL_SIZE - 0.5);
+    this.ctx.lineWidth = 1;
+    this.ctx.strokeRect(x + 0.5, y + 0.5, CELL_SIZE - 1, CELL_SIZE - 1);
   }
 }
