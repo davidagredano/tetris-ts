@@ -1,8 +1,8 @@
-import './style.css';
-import { Board } from './board';
-import { Renderer } from './renderer';
+import "./style.css";
+import { Board } from "./board";
+import { Renderer } from "./renderer";
 
-const canvas = document.getElementById('game') as HTMLCanvasElement;
+const canvas = document.getElementById("game") as HTMLCanvasElement;
 
 const board = new Board();
 const renderer = new Renderer(canvas);
