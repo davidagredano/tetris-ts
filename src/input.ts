@@ -1,42 +1,32 @@
+import type { Board } from "./board";
 import { ActivePiece } from "./pieces";
-import { canMove } from "./movement";
+import { tryMove } from "./movement";
 import { tryRotate } from "./rotation";
-import type { Grid } from "./board";
 
 export function setupInput(
-  getState: () => { piece: ActivePiece; grid: Grid },
+  getState: () => { board: Board; piece: ActivePiece },
   onUpdate: () => void,
 ): void {
   document.addEventListener("keydown", (e) => {
-    const { piece, grid } = getState();
+    const { board, piece } = getState();
 
     switch (e.key) {
       case "ArrowLeft":
-        if (canMove(grid, piece.shape, piece.row, piece.col, "left")) {
-          piece.col--;
-        }
+        tryMove(board, piece, "left");
         break;
 
       case "ArrowRight":
-        if (canMove(grid, piece.shape, piece.row, piece.col, "right")) {
-          piece.col++;
-        }
+        tryMove(board, piece, "right");
         break;
 
       case "ArrowDown":
-        if (canMove(grid, piece.shape, piece.row, piece.col, "down")) {
-          piece.row++;
-        }
+        tryMove(board, piece, "down");
         break;
 
       case "ArrowUp":
       case "z":
       case "Z":
-        const result = tryRotate(grid, piece.shape, piece.row, piece.col);
-        if (result) {
-          piece.shape = result.shape;
-          piece.col = result.col;
-        }
+        tryRotate(board, piece);
         break;
     }
 

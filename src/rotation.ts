@@ -1,5 +1,5 @@
-import type { Shape } from "./pieces";
-import type { Grid } from "./board";
+import type { ActivePiece, Shape } from "./pieces";
+import type { Board } from "./board";
 import { collides } from "./collision";
 
 // Rotate 90° clockwise
@@ -13,20 +13,28 @@ export function rotateShape(shape: Shape): Shape {
 const KICKS = [0, -1, 1, -2, 2];
 
 export function tryRotate(
-  grid: Grid,
-  shape: Shape,
-  row: number,
-  col: number,
-): { shape: Shape; col: number } | null {
-  const rotated = rotateShape(shape);
+  board: Board,
+  piece: ActivePiece,
+): boolean {
+  const rotated = rotateShape(piece.shape);
 
   // Try the rotation with each kick offset
   for (const offset of KICKS) {
-    if (!collides(grid, rotated, row, col + offset)) {
-      return { shape: rotated, col: col + offset };
+    const nextCol = piece.col + offset;
+
+    if (
+      !collides(board, {
+        ...piece,
+        shape: rotated,
+        col: nextCol,
+      })
+    ) {
+      piece.shape = rotated;
+      piece.col = nextCol;
+      return true;
     }
   }
 
   // No kick worked — the rotation is not possible
-  return null;
+  return false;
 }

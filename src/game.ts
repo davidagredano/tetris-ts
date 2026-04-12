@@ -1,7 +1,7 @@
 import { Board } from "./board";
-import { Renderer } from "./renderer";
 import { ActivePiece, getRandomPiece } from "./pieces";
-import { canMove } from "./movement";
+import { Renderer } from "./renderer";
+import { tryMove } from "./movement";
 import { collides } from "./collision";
 import { setupInput } from "./input";
 
@@ -10,8 +10,8 @@ const DROP_INTERVAL = 500; // ms between automatic piece drops
 export class Game {
   // Game objects
   private board: Board;
-  private renderer: Renderer;
   private piece: ActivePiece;
+  private renderer: Renderer;
 
   // Loop lifecycle
   private lastTime: number = 0;
@@ -21,11 +21,11 @@ export class Game {
 
   constructor(canvas: HTMLCanvasElement) {
     this.board = new Board();
-    this.renderer = new Renderer(canvas);
     this.piece = getRandomPiece();
+    this.renderer = new Renderer(canvas);
 
     setupInput(
-      () => ({ piece: this.piece, grid: this.board.grid }),
+      () => ({ board: this.board, piece: this.piece }),
       () => this.render(),
     );
   }
@@ -59,16 +59,7 @@ export class Game {
   // =========================================================================
 
   private gravityTick(): void {
-    if (
-      canMove(
-        this.board.grid,
-        this.piece.shape,
-        this.piece.row,
-        this.piece.col,
-        "down",
-      )
-    ) {
-      this.piece.row++;
+    if (tryMove(this.board, this.piece, "down")) {
       return;
     }
 
@@ -86,9 +77,7 @@ export class Game {
   private spawn(): boolean {
     const nextPiece = getRandomPiece();
 
-    if (
-      collides(this.board.grid, nextPiece.shape, nextPiece.row, nextPiece.col)
-    ) {
+    if (collides(this.board, nextPiece)) {
       return false;
     }
 
