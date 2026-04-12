@@ -1,5 +1,5 @@
 import { ActivePiece } from "./pieces";
-import { collides } from "./collision";
+import { canMove } from "./movement";
 import { tryRotate } from "./rotation";
 import type { Grid } from "./board";
 
@@ -12,19 +12,19 @@ export function setupInput(
 
     switch (e.key) {
       case "ArrowLeft":
-        if (!collides(grid, piece.shape, piece.row, piece.col - 1)) {
+        if (canMove(grid, piece.shape, piece.row, piece.col, "left")) {
           piece.col--;
         }
         break;
 
       case "ArrowRight":
-        if (!collides(grid, piece.shape, piece.row, piece.col + 1)) {
+        if (canMove(grid, piece.shape, piece.row, piece.col, "right")) {
           piece.col++;
         }
         break;
 
       case "ArrowDown":
-        if (!collides(grid, piece.shape, piece.row + 1, piece.col)) {
+        if (canMove(grid, piece.shape, piece.row, piece.col, "down")) {
           piece.row++;
         }
         break;

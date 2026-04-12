@@ -1,6 +1,7 @@
 import { Board } from "./board";
 import { Renderer } from "./renderer";
 import { ActivePiece, getRandomPiece } from "./pieces";
+import { canMove } from "./movement";
 import { collides } from "./collision";
 import { setupInput } from "./input";
 
@@ -58,21 +59,20 @@ export class Game {
   // =========================================================================
 
   private gravityTick(): void {
-    if (this.canMoveDown()) {
+    if (
+      canMove(
+        this.board.grid,
+        this.piece.shape,
+        this.piece.row,
+        this.piece.col,
+        "down",
+      )
+    ) {
       this.piece.row++;
       return;
     }
 
     this.lock();
-  }
-
-  private canMoveDown(): boolean {
-    return !collides(
-      this.board.grid,
-      this.piece.shape,
-      this.piece.row + 1,
-      this.piece.col,
-    );
   }
 
   private lock(): void {
