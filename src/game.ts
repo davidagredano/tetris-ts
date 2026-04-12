@@ -63,7 +63,7 @@ export class Game {
       return;
     }
 
-    this.lockAndResolveTurn();
+    this.lock();
   }
 
   private canMoveDown(): boolean {
@@ -75,15 +75,15 @@ export class Game {
     );
   }
 
-  private lockAndResolveTurn(): void {
+  private lock(): void {
     this.board.lockPiece(this.piece);
 
-    if (!this.spawnNextPiece()) {
+    if (!this.spawn()) {
       this.gameOver();
     }
   }
 
-  private spawnNextPiece(): boolean {
+  private spawn(): boolean {
     const nextPiece = getRandomPiece();
 
     if (
