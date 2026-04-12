@@ -1,5 +1,6 @@
 import { ActivePiece } from "./pieces";
 import { collides } from "./collision";
+import { tryRotate } from "./rotation";
 import type { Grid } from "./board";
 
 export function setupInput(
@@ -25,6 +26,16 @@ export function setupInput(
       case "ArrowDown":
         if (!collides(grid, piece.shape, piece.row + 1, piece.col)) {
           piece.row++;
+        }
+        break;
+
+      case "ArrowUp":
+      case "z":
+      case "Z":
+        const result = tryRotate(grid, piece.shape, piece.row, piece.col);
+        if (result) {
+          piece.shape = result.shape;
+          piece.col = result.col;
         }
         break;
     }
