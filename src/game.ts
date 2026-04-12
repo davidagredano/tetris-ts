@@ -4,14 +4,14 @@ import { Renderer } from "./renderer";
 import { tryMove } from "./movement";
 import { collides } from "./collision";
 import { setupInput } from "./input";
-
-const DROP_INTERVAL = 500; // ms between automatic piece drops
+import { ScoreManager, updateHUD, dropInterval } from "./score";
 
 export class Game {
   // Game objects
   private board: Board;
   private piece: ActivePiece;
   private renderer: Renderer;
+  private score: ScoreManager;
 
   // Loop lifecycle
   private lastTime: number = 0;
@@ -23,6 +23,7 @@ export class Game {
     this.board = new Board();
     this.piece = getRandomPiece();
     this.renderer = new Renderer(canvas);
+    this.score = new ScoreManager();
 
     setupInput(
       () => ({ board: this.board, piece: this.piece }),
@@ -45,7 +46,7 @@ export class Game {
     this.lastTime = timestamp;
     this.dropCounter += delta;
 
-    if (this.dropCounter >= DROP_INTERVAL) {
+    if (this.dropCounter >= dropInterval(this.score.level)) {
       this.dropCounter = 0;
       this.gravityTick();
     }
@@ -70,8 +71,12 @@ export class Game {
     this.board.lockPiece(this.piece);
 
     const cleared = this.board.clearLines();
-    if (cleared > 0) {
-      console.log(`${cleared} línea(s) eliminada(s)`);
+    const levelUp = this.score.addLines(cleared);
+
+    updateHUD(this.score.score, this.score.lines, this.score.level);
+
+    if (levelUp) {
+      console.log(`Level Up! Now at level ${this.score.level}`);
     }
 
     if (!this.spawn()) {
