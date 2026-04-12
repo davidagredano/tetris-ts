@@ -34,4 +34,21 @@ export class Board {
       });
     });
   }
+
+  // Removes completed lines and returns how many were cleared
+  clearLines(): number {
+    const before = this.grid.length;
+
+    // Filter out the rows that are NOT complete
+    this.grid = this.grid.filter((row) => row.some((cell) => cell === 0));
+
+    // Add empty rows at the top to maintain ROWS rows
+    const cleared = before - this.grid.length;
+    const emptyRows = Array.from({ length: cleared }, () =>
+      Array(COLS).fill(0),
+    );
+    this.grid = [...emptyRows, ...this.grid];
+
+    return cleared;
+  }
 }

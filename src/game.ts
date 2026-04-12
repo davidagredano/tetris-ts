@@ -69,6 +69,11 @@ export class Game {
   private lock(): void {
     this.board.lockPiece(this.piece);
 
+    const cleared = this.board.clearLines();
+    if (cleared > 0) {
+      console.log(`${cleared} línea(s) eliminada(s)`);
+    }
+
     if (!this.spawn()) {
       this.gameOver();
     }
