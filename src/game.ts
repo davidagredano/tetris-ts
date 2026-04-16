@@ -1,5 +1,5 @@
 import { Board } from "./board";
-import { ActivePiece, getRandomPiece } from "./pieces";
+import { ActivePiece, PieceGenerator } from "./pieces";
 import { Renderer } from "./renderer";
 import { tryMove } from "./movement";
 import { collides } from "./collision";
@@ -14,6 +14,7 @@ export type GameState = {
 export class Game {
   // Game objects
   private board: Board;
+  private pieceGenerator: PieceGenerator;
   private nextPiece: ActivePiece;
   private piece: ActivePiece;
 
@@ -35,7 +36,8 @@ export class Game {
 
   constructor(canvas: HTMLCanvasElement, previewCanvas: HTMLCanvasElement) {
     this.board = new Board();
-    this.nextPiece = getRandomPiece();
+    this.pieceGenerator = new PieceGenerator();
+    this.nextPiece = this.pieceGenerator.drawNextPiece();
     this.piece = this.popNextPiece();
     this.input = setupInput(() => ({ board: this.board, piece: this.piece }));
     this.renderer = new Renderer(canvas, previewCanvas);
@@ -105,8 +107,8 @@ export class Game {
   }
 
   private popNextPiece(): ActivePiece {
-    const current = this.nextPiece ?? getRandomPiece();
-    this.nextPiece = getRandomPiece();
+    const current = this.nextPiece ?? this.pieceGenerator.drawNextPiece();
+    this.nextPiece = this.pieceGenerator.drawNextPiece();
     return current;
   }
 
@@ -142,7 +144,8 @@ export class Game {
 
     this.board.reset();
     this.score.reset();
-    this.nextPiece = getRandomPiece();
+    this.pieceGenerator.reset();
+    this.nextPiece = this.pieceGenerator.drawNextPiece();
     this.piece = this.popNextPiece();
 
     this.lastTime = 0;

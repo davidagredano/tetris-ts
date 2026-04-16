@@ -12,10 +12,7 @@ export function rotateShape(shape: Shape): Shape {
 // First without displacement, then left/right, then further away
 const KICKS = [0, -1, 1, -2, 2];
 
-export function tryRotate(
-  board: Board,
-  piece: ActivePiece,
-): boolean {
+export function tryRotate(board: Board, piece: ActivePiece): boolean {
   const rotated = rotateShape(piece.shape);
 
   // Try the rotation with each kick offset
