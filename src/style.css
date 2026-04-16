@@ -1,5 +1,5 @@
-* { 
-  margin: 0; 
+* {
+  margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
@@ -10,38 +10,121 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  font-family: 'Courier New', monospace;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 #app {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 16px;
 }
+
+/* ========================================================================== */
+/* HUD                                                                        */
+/* ========================================================================== */
 
 #hud {
   display: flex;
-  gap: 2rem;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .hud-block {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.25rem;
+  gap: 8px;
 }
 
 .hud-label {
   color: #666;
-  font-size: 0.75rem;
+  font-size: 16px;
   letter-spacing: 2px;
 }
 
 .hud-value {
   color: #fff;
-  font-size: 1.5rem;
+  font-size: 24px;
   font-weight: bold;
-  min-width: 80px;
+  min-width: 64px;
   text-align: center;
+}
+
+/* ========================================================================== */
+/* Game Area and Sidebar                                                      */
+/* ========================================================================== */
+
+#game-area {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+#game {
+  border: 1px solid #333;
+}
+
+#preview-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#preview {
+  background: #111;
+  border: 1px solid #333;
+}
+
+/* ========================================================================== */
+/* Game Over Overlay                                                          */
+/* ========================================================================== */
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  background: #000c;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: #fff;
+}
+
+#overlay h2 {
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: #f00;
+}
+
+#overlay p {
+  font-size: 18px;
+  color: #aaa;
+}
+
+#restart {
+  margin-top: 8px;
+  padding: 10px 28px;
+  background: none;
+  border: 2px solid #fff;
+  color: #fff;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#restart:hover {
+  background: #fff2;
+}
+
+/* ========================================================================== */
+/* Utility Classes                                                            */
+/* ========================================================================== */
+
+.hidden {
+  display: none !important;
 }

@@ -14,6 +14,7 @@ export type GameState = {
 export class Game {
   // Game objects
   private board: Board;
+  private nextPiece: ActivePiece;
   private piece: ActivePiece;
 
   // Systems
@@ -27,12 +28,26 @@ export class Game {
   private rafId: number = 0;
   private isOver: boolean = false;
 
-  constructor(canvas: HTMLCanvasElement) {
+  // UI Elements
+  private overlay: HTMLElement;
+  private finalScore: HTMLElement;
+  private restartButton: HTMLButtonElement;
+
+  constructor(canvas: HTMLCanvasElement, previewCanvas: HTMLCanvasElement) {
     this.board = new Board();
-    this.piece = getRandomPiece();
+    this.nextPiece = getRandomPiece();
+    this.piece = this.popNextPiece();
     this.input = setupInput(() => ({ board: this.board, piece: this.piece }));
-    this.renderer = new Renderer(canvas);
+    this.renderer = new Renderer(canvas, previewCanvas);
     this.score = new ScoreManager();
+
+    this.overlay = document.getElementById("overlay")!;
+    this.finalScore = document.getElementById("final-score")!;
+    this.restartButton = document.getElementById(
+      "restart",
+    ) as HTMLButtonElement;
+
+    this.restartButton.addEventListener("click", () => this.restart());
   }
 
   start(): void {
@@ -89,8 +104,14 @@ export class Game {
     }
   }
 
+  private popNextPiece(): ActivePiece {
+    const current = this.nextPiece ?? getRandomPiece();
+    this.nextPiece = getRandomPiece();
+    return current;
+  }
+
   private spawn(): boolean {
-    const nextPiece = getRandomPiece();
+    const nextPiece = this.popNextPiece();
 
     if (collides(this.board, nextPiece)) {
       return false;
@@ -107,8 +128,34 @@ export class Game {
   private gameOver(): void {
     this.isOver = true;
     cancelAnimationFrame(this.rafId);
+
     this.input.destroy();
-    console.log("GAME OVER");
+
+    this.finalScore.textContent = `Final Score: ${this.score.score}`;
+    this.overlay.classList.remove("hidden");
+  }
+
+  private restart(): void {
+    if (!this.isOver) {
+      return;
+    }
+
+    this.board.reset();
+    this.score.reset();
+    this.nextPiece = getRandomPiece();
+    this.piece = this.popNextPiece();
+
+    this.lastTime = 0;
+    this.dropCounter = 0;
+    this.isOver = false;
+
+    this.input = setupInput(() => ({ board: this.board, piece: this.piece }));
+
+    updateHUD(this.score.score, this.score.lines, this.score.level);
+    this.overlay.classList.add("hidden");
+    this.render();
+
+    this.rafId = requestAnimationFrame((t) => this.loop(t));
   }
 
   // =========================================================================
@@ -119,5 +166,6 @@ export class Game {
     this.renderer.clear();
     this.renderer.drawBoard(this.board);
     this.renderer.drawPiece(this.piece);
+    this.renderer.drawPreview(this.nextPiece);
   }
 }
